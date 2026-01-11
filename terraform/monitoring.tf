@@ -31,7 +31,7 @@ resource "google_monitoring_alert_policy" "cpu_utilization" {
 # Cloud Logging
 resource "google_logging_project_sink" "instance_logs" {
   name        = "${var.environment}-instance-logs"
-  destination = "logging.googleapis.com/projects/${var.project_id}/logs/gce_instance_logs"
+  destination = "logging.googleapis.com/projects/${var.project_id}"
   project     = var.project_id
 
   filter = "resource.type = \"gce_instance\""
