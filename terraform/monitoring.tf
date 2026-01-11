@@ -28,11 +28,6 @@ resource "google_monitoring_alert_policy" "cpu_utilization" {
   }
 }
 
-# Cloud Logging
-resource "google_logging_project_sink" "instance_logs" {
-  name        = "${var.environment}-instance-logs"
-  destination = "logging.googleapis.com/projects/${var.project_id}"
-  project     = var.project_id
-
-  filter = "resource.type = \"gce_instance\""
-}
+# Note: Cloud Logging sink requires a different destination project
+# For production setups, configure a BigQuery or Cloud Storage destination
+# See: https://cloud.google.com/logging/docs/routing/overview
