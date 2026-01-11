@@ -1,0 +1,7 @@
+# GCP Terraform Variables - Local
+# Copy this file to terraform.tfvars and fill in your values
+
+project_id   = "YOUR-GCP-PROJECT-ID"
+region       = "us-central1"
+environment  = "dev"
+machine_type = "e2-medium"
